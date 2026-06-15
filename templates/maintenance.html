@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Maintenance Records</h2>
+
+<a href="/add_maintenance"
+class="btn btn-primary mb-3">
+
+Add Maintenance
+
+</a>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>ID</th>
+<th>Vehicle ID</th>
+<th>Service Type</th>
+<th>Description</th>
+<th>Service Date</th>
+<th>Next Service</th>
+
+</tr>
+
+{% for record in records %}
+
+<tr>
+
+<td>{{ record.id }}</td>
+
+<td>{{ record.vehicle_id }}</td>
+
+<td>{{ record.service_type }}</td>
+
+<td>{{ record.description }}</td>
+
+<td>{{ record.service_date }}</td>
+
+<td>{{ record.next_service }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

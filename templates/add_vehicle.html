@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Vehicle</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="reg_no"
+class="form-control mb-3"
+placeholder="Registration Number"
+required>
+
+<input
+type="number"
+name="capacity"
+class="form-control mb-3"
+placeholder="Capacity"
+required>
+
+<input
+type="text"
+name="vehicle_type"
+class="form-control mb-3"
+placeholder="Vehicle Type"
+required>
+
+<input
+type="number"
+step="0.01"
+name="mileage"
+class="form-control mb-3"
+placeholder="Mileage"
+required>
+
+<button class="btn btn-success">
+Save Vehicle
+</button>
+
+</form>
+
+{% endblock %}

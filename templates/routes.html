@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Routes</h2>
+
+<a href="/add_route" class="btn btn-warning mb-3">
+Add Route
+</a>
+
+<table class="table table-bordered">
+
+<tr>
+<th>ID</th>
+<th>Route No</th>
+<th>Start Point</th>
+<th>Destination</th>
+<th>Distance</th>
+<th>Stops</th>
+</tr>
+
+{% for route in routes %}
+
+<tr>
+<td>{{ route.id }}</td>
+<td>{{ route.route_no }}</td>
+<td>{{ route.start_point }}</td>
+<td>{{ route.destination }}</td>
+<td>{{ route.distance }} KM</td>
+<td>{{ route.stops }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

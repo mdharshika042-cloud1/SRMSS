@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card p-4">
+
+<h2>User Registration</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="name"
+class="form-control mb-3"
+placeholder="Full Name"
+required>
+
+<input
+type="email"
+name="email"
+class="form-control mb-3"
+placeholder="Email"
+required>
+
+<input
+type="password"
+name="password"
+class="form-control mb-3"
+placeholder="Password"
+required>
+
+<select
+name="role"
+class="form-control mb-3">
+
+<option value="Admin">Admin</option>
+
+<option value="Supervisor">Supervisor</option>
+
+<option value="Staff">Staff</option>
+
+<option value="Client">Client</option>
+
+</select>
+
+<button class="btn btn-success">
+Register
+</button>
+
+<a href="{{ url_for('login') }}" class="btn btn-primary">
+Login
+</a>
+
+</form>
+
+</div>
+
+{% endblock %}

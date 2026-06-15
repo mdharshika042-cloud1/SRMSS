@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Vehicle</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="reg_no"
+value="{{ vehicle.reg_no }}"
+class="form-control mb-3">
+
+<input
+type="number"
+name="capacity"
+value="{{ vehicle.capacity }}"
+class="form-control mb-3">
+
+<input
+type="text"
+name="vehicle_type"
+value="{{ vehicle.vehicle_type }}"
+class="form-control mb-3">
+
+<input
+type="number"
+step="0.01"
+name="mileage"
+value="{{ vehicle.mileage }}"
+class="form-control mb-3">
+
+<button class="btn btn-success">
+
+Update Vehicle
+
+</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Maintenance</h2>
+
+<form method="POST">
+
+<select
+name="vehicle_id"
+class="form-control mb-3">
+
+{% for vehicle in vehicles %}
+
+<option value="{{ vehicle.id }}">
+{{ vehicle.reg_no }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<input
+type="text"
+name="service_type"
+class="form-control mb-3"
+placeholder="Service Type"
+required>
+
+<textarea
+name="description"
+class="form-control mb-3"
+placeholder="Description"
+required></textarea>
+
+<input
+type="date"
+name="service_date"
+class="form-control mb-3"
+required>
+
+<input
+type="date"
+name="next_service"
+class="form-control mb-3"
+required>
+
+<button class="btn btn-primary">
+
+Save Maintenance
+
+</button>
+
+</form>
+
+{% endblock %}

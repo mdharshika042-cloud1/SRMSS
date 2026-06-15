@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Fuel Records</h2>
+
+<a href="/add_fuel"
+class="btn btn-success mb-3">
+
+Add Fuel Record
+
+</a>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>ID</th>
+<th>Vehicle ID</th>
+<th>Liters</th>
+<th>Cost</th>
+<th>Date</th>
+
+</tr>
+
+{% for log in logs %}
+
+<tr>
+
+<td>{{ log.id }}</td>
+
+<td>{{ log.vehicle_id }}</td>
+
+<td>{{ log.liters }}</td>
+
+<td>{{ log.cost }}</td>
+
+<td>{{ log.date }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

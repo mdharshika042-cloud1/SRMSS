@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Driver</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="name"
+value="{{ driver.name }}"
+class="form-control mb-3">
+
+<input
+type="text"
+name="nic"
+value="{{ driver.nic }}"
+class="form-control mb-3">
+
+<input
+type="text"
+name="license_no"
+value="{{ driver.license_no }}"
+class="form-control mb-3">
+
+<input
+type="text"
+name="phone"
+value="{{ driver.phone }}"
+class="form-control mb-3">
+
+<button class="btn btn-success">
+
+Update Driver
+
+</button>
+
+</form>
+
+{% endblock %}

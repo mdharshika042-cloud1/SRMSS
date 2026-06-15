@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Drivers</h2>
+
+<a href="/add_driver" class="btn btn-primary mb-3">
+Add Driver
+</a>
+<form method="GET">
+
+<div class="row mb-3">
+
+<div class="col-md-10">
+
+<input
+type="text"
+name="search"
+class="form-control"
+placeholder="Search Driver Name">
+
+</div>
+
+<div class="col-md-2">
+
+<button class="btn btn-primary w-100">
+Search
+</button>
+
+</div>
+
+</div>
+
+</form>
+<table class="table table-bordered">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>NIC</th>
+<th>License</th>
+<th>Phone</th>
+<th>Actions</th>
+</tr>
+
+{% for driver in drivers %}
+
+<tr>
+<td>{{ driver.id }}</td>
+<td>{{ driver.name }}</td>
+<td>{{ driver.nic }}</td>
+<td>{{ driver.license_no }}</td>
+<td>{{ driver.phone }}</td>
+
+<td>
+
+<a
+href="/edit_driver/{{ driver.id }}"
+class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a
+href="/delete_driver/{{ driver.id }}"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Delete Driver?')">
+
+Delete
+
+</a>
+
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

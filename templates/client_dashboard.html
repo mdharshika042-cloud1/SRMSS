@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Client Dashboard</h1>
+
+<hr>
+
+<div class="card p-4">
+
+<h3>Available Routes</h3>
+
+</div>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Route No</th>
+<th>Start Point</th>
+<th>Destination</th>
+<th>Distance</th>
+
+</tr>
+
+{% for route in routes %}
+
+<tr>
+
+<td>{{ route.route_no }}</td>
+
+<td>{{ route.start_point }}</td>
+
+<td>{{ route.destination }}</td>
+
+<td>{{ route.distance }} KM</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<hr>
+
+<div class="card p-4">
+
+<h3>Available Schedules</h3>
+
+</div>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Route ID</th>
+<th>Departure</th>
+<th>Arrival</th>
+<th>Status</th>
+
+</tr>
+
+{% for schedule in schedules %}
+
+<tr>
+
+<td>{{ schedule.route_id }}</td>
+
+<td>{{ schedule.departure_time }}</td>
+
+<td>{{ schedule.arrival_time }}</td>
+
+<td>{{ schedule.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

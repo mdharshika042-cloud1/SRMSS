@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Schedules</h2>
+
+<a href="/add_schedule"
+class="btn btn-info mb-3">
+
+Add Schedule
+
+</a>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>ID</th>
+
+<th>Driver ID</th>
+
+<th>Vehicle ID</th>
+
+<th>Route ID</th>
+
+<th>Departure</th>
+
+<th>Arrival</th>
+
+<th>Status</th>
+
+<th>Actions</th>
+
+</tr>
+
+{% for schedule in schedules %}
+
+
+<tr>
+
+<td>{{ schedule.id }}</td>
+
+<td>{{ schedule.driver_id }}</td>
+
+<td>{{ schedule.vehicle_id }}</td>
+
+<td>{{ schedule.route_id }}</td>
+
+<td>{{ schedule.departure_time }}</td>
+
+<td>{{ schedule.arrival_time }}</td>
+
+<td>{{ schedule.status }}</td>
+
+<td>
+
+    <a href="/start_trip/{{ schedule.id }}"
+       class="btn btn-warning btn-sm">
+       Start
+    </a>
+
+    <a href="/complete_trip/{{ schedule.id }}"
+       class="btn btn-success btn-sm">
+       Complete
+    </a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

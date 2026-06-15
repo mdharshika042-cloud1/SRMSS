@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Smart Route Management and Scheduling System (SRMSS)
+</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">
+SRMSS
+</a>
+
+{% if current_user.is_authenticated %}
+<a href="{{ url_for('logout') }}" class="btn btn-danger">
+Logout
+</a>
+{% endif %}
+
+</div>
+
+</nav>
+<div class="container-fluid">
+
+    <div class="row">
+
+        {% if current_user.is_authenticated %}
+
+        <div class="col-md-2 bg-light border-end min-vh-100 p-3">
+
+            <h5>SRMSS</h5>
+
+            <hr>
+
+            <a href="/dashboard" class="d-block mb-2">
+                Dashboard
+            </a>
+
+            {% if current_user.role != 'Client' %}
+
+            <a href="/drivers" class="d-block mb-2">
+                Drivers
+            </a>
+
+            <a href="/vehicles" class="d-block mb-2">
+                Vehicles
+            </a>
+
+            <a href="/fuel_logs" class="d-block mb-2">
+                Fuel Logs
+            </a>
+
+            <a href="/maintenance" class="d-block mb-2">
+                Maintenance
+            </a>
+
+            {% endif %}
+
+            <a href="/routes" class="d-block mb-2">
+                Routes
+            </a>
+
+            <a href="/schedules" class="d-block mb-2">
+                Schedules
+            </a>
+
+        </div>
+
+        <div class="col-md-10 p-4">
+
+        {% else %}
+
+        <div class="col-md-12 p-4">
+
+        {% endif %}
+
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+
+{% for msg in messages %}
+
+<div class="alert alert-info">
+{{ msg }}
+</div>
+
+{% endfor %}
+
+{% endif %}
+{% endwith %}
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Total Drivers</h5>
+                <h2>{{ total_drivers }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Total Vehicles</h5>
+                <h2>{{ total_vehicles }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Total Routes</h5>
+                <h2>{{ total_routes }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Total Schedules</h5>
+                <h2>{{ total_schedules }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<br>
+<div class="row mt-4">
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Fuel Logs</h5>
+                <h2>{{ total_fuel_logs }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Maintenance Records</h5>
+                <h2>{{ total_maintenance }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Active Trips</h5>
+                <h2>{{ active_trips }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h5>Completed Trips</h5>
+                <h2>{{ completed_trips }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+<h1>SRMSS Dashboard</h1>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+
+<div class="card p-3 bg-primary text-white">
+
+<h4>Total Drivers</h4>
+
+<h2>{{ total_drivers }}</h2>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="card p-3 bg-success text-white">
+
+<h4>Total Vehicles</h4>
+
+<h2>{{ total_vehicles }}</h2>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="card p-3 bg-warning text-dark">
+
+<h4>Total Routes</h4>
+
+<h2>{{ total_routes }}</h2>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="card p-3 bg-info text-white">
+
+<h4>Total Schedules</h4>
+
+<h2>{{ total_schedules }}</h2>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="card p-3 bg-secondary text-white">
+
+<h4>Fuel Records</h4>
+
+<h2>{{ total_fuel_logs }}</h2>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="card p-3 bg-danger text-white">
+
+<h4>Maintenance Records</h4>
+
+<h2>{{ total_maintenance }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-3">
+<a href="/drivers" class="btn btn-primary w-100">
+Drivers
+</a>
+</div>
+
+<div class="col-md-3">
+<a href="/vehicles" class="btn btn-success w-100">
+Vehicles
+</a>
+</div>
+
+<div class="col-md-3">
+<a href="/routes" class="btn btn-warning w-100">
+Routes
+</a>
+</div>
+
+<div class="col-md-3">
+<a href="/schedules" class="btn btn-info w-100">
+Schedules
+</a>
+</div>
+
+</div>
+
+<br>
+
+<div class="row">
+
+<div class="col-md-6">
+<a href="/fuel_logs" class="btn btn-secondary w-100">
+Fuel Logs
+</a>
+</div>
+
+<div class="col-md-6">
+<a href="/maintenance" class="btn btn-dark w-100">
+Maintenance
+</a>
+</div>
+
+</div>
+
+<br>
+
+<a href="/report"
+class="btn btn-danger">
+
+Generate PDF Report
+
+</a>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<canvas id="myChart"></canvas>
+
+<script>
+
+const ctx =
+document.getElementById('myChart');
+
+new Chart(ctx, {
+
+type: 'bar',
+
+data: {
+
+labels: [
+'Drivers',
+'Vehicles',
+'Routes',
+'Schedules'
+],
+
+datasets: [{
+
+label: 'SRMSS Statistics',
+
+data: [
+
+{{ total_drivers }},
+
+{{ total_vehicles }},
+
+{{ total_routes }},
+
+{{ total_schedules }}
+
+]
+
+}]
+
+}
+
+});
+
+</script>
+
+{% endblock %}
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="list-group">
+
+<a href="/dashboard" class="list-group-item">
+Dashboard
+</a>
+
+<a href="/drivers" class="list-group-item">
+Drivers
+</a>
+
+<a href="/vehicles" class="list-group-item">
+Vehicles
+</a>
+
+<a href="/routes" class="list-group-item">
+Routes
+</a>
+
+<a href="/schedules" class="list-group-item">
+Schedules
+</a>
+
+<a href="/fuel_logs" class="list-group-item">
+Fuel Logs
+</a>
+
+<a href="/maintenance" class="list-group-item">
+Maintenance
+</a>
+
+</div>
+
+</div>
+
+<div class="col-md-9">
+
+<a href="/fuel_report"
+class="btn btn-warning">
+
+Fuel Analytics
+
+</a>

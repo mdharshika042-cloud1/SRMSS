@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Route</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="route_no"
+class="form-control mb-3"
+placeholder="Route Number"
+required>
+
+<input
+type="text"
+name="start_point"
+class="form-control mb-3"
+placeholder="Start Point"
+required>
+
+<input
+type="text"
+name="destination"
+class="form-control mb-3"
+placeholder="Destination"
+required>
+
+<input
+type="number"
+step="0.01"
+name="distance"
+class="form-control mb-3"
+placeholder="Distance (KM)"
+required>
+
+<textarea
+name="stops"
+class="form-control mb-3"
+placeholder="Stops (comma separated)"
+required></textarea>
+
+<button class="btn btn-success">
+Save Route
+</button>
+
+</form>
+
+{% endblock %}

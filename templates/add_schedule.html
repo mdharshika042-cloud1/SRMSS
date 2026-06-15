@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Schedule</h2>
+
+<form method="POST">
+
+<label>Driver</label>
+
+<select
+name="driver_id"
+class="form-control mb-3">
+
+{% for driver in drivers %}
+
+<option value="{{ driver.id }}">
+{{ driver.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Vehicle</label>
+
+<select
+name="vehicle_id"
+class="form-control mb-3">
+
+{% for vehicle in vehicles %}
+
+<option value="{{ vehicle.id }}">
+{{ vehicle.reg_no }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Route</label>
+
+<select
+name="route_id"
+class="form-control mb-3">
+
+{% for route in routes %}
+
+<option value="{{ route.id }}">
+{{ route.route_no }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Departure Time</label>
+
+<input
+type="datetime-local"
+name="departure_time"
+class="form-control mb-3"
+required>
+
+<label>Arrival Time</label>
+
+<input
+type="datetime-local"
+name="arrival_time"
+class="form-control mb-3"
+required>
+
+<button class="btn btn-success">
+Save Schedule
+</button>
+
+</form>
+
+{% endblock %}

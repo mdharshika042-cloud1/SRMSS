@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Fuel Record</h2>
+
+<form method="POST">
+
+<select
+name="vehicle_id"
+class="form-control mb-3">
+
+{% for vehicle in vehicles %}
+
+<option value="{{ vehicle.id }}">
+{{ vehicle.reg_no }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<input
+type="number"
+step="0.01"
+name="liters"
+class="form-control mb-3"
+placeholder="Fuel Liters"
+required>
+
+<input
+type="number"
+step="0.01"
+name="cost"
+class="form-control mb-3"
+placeholder="Cost"
+required>
+
+<input
+type="date"
+name="date"
+class="form-control mb-3"
+required>
+
+<button class="btn btn-success">
+
+Save Fuel Record
+
+</button>
+
+</form>
+
+{% endblock %}

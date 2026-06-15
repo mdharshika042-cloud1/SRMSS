@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Driver</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="name"
+class="form-control mb-3"
+placeholder="Driver Name"
+required>
+
+<input
+type="text"
+name="nic"
+class="form-control mb-3"
+placeholder="NIC"
+required>
+
+<input
+type="text"
+name="license_no"
+class="form-control mb-3"
+placeholder="License Number"
+required>
+
+<input
+type="text"
+name="phone"
+class="form-control mb-3"
+placeholder="Phone Number"
+required>
+
+<button class="btn btn-success">
+Save Driver
+</button>
+
+</form>
+
+{% endblock %}
