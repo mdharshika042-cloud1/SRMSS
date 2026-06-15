@@ -11,9 +11,14 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
 
+import os
+
 app = Flask(__name__)
 
-app.config['SECRET_KEY'] = 'srmss_secret_key'
+app.config['SECRET_KEY'] = os.environ.get(
+    'SECRET_KEY',
+    'SRMSS_2026_SECRET_KEY'
+)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 
 db = SQLAlchemy(app)
